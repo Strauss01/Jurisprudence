@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: legal-ai-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn apps.api.main:app -k uvicorn.workers.UvicornWorker
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: legal-db
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+
+  - type: worker
+    name: legal-ai-worker
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash worker.sh
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: legal-db
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: legal-db

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+gunicorn
+psycopg2-binary
+sqlalchemy
+pgvector
+openai
+python-dotenv
+httpx
+beautifulsoup4
+reportlab
+pypdf
+python-docx
